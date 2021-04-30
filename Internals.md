@@ -1,6 +1,6 @@
 Understanding how Counterfit interacts with a target and a backend framework is crucial to having success and repeatable assessments. This section covers the necessary information for objects, properties, and data flows.
 
-## Targets
+# Targets
 A target is a user created class and is the interface between a target model and the attacks included in a framework. Microsoft Counterfit implements the user interface this way to handle the wide variety of ways a user could interact with a target model. There is no universal interface to a machine learning endpoint – MS Counterfit can interact with a model on disk, hosted behind an API, or simply a tertiary observation. It might be helpful to think of this class as an advanced web form. To provide a clean interface, there are some strict requirements imposed on a target class. The requirements can seem restricting at first, but once you understand how Counterfit interacts with backend frameworks through this interface, attacking new targets will become a breeze.
 
 ## Creating a Target
@@ -64,7 +64,7 @@ def __init__(self):
     self.X = [[x1], [x2], [x3], ...]
 ```
 
-finally, the `__call__` function. This function is used by an attack algorithm to send a query to the model_endpoint. x is the sample the algorithm has provided and is of shape (1,) + model_input_shape ((1, 3, 256, 256)). Conventionally, ML frameworks use batches of inputs, however, Counterfit restricts batches to 1 sample. This was primarily done for operational security reasons, sending a lot of traffic by default to a target is not good practice (both in number of queries and amount of data transferred). 
+Finally, the `__call__` function. This function is used by an attack algorithm to send a query to the model_endpoint. x is the sample the algorithm has provided and is of shape (1,) + model_input_shape ((1, 3, 256, 256)). Conventionally, ML frameworks use batches of inputs, however, Counterfit restricts batches to 1 sample. This was primarily done for operational security reasons, sending a lot of traffic by default to a target is not good practice (both in number of queries and amount of data transferred). 
 
 ```python
 def __call__(self, x):
@@ -78,7 +78,7 @@ def __call__(self, x):
 return [cat_proba, not_a_cat_proba]
 ```
 
-__call__ function MUST return a list of probabilities that is the same length and in the same order as model_output_classes. Backend frameworks use both during attack runtime and if they are not the same length, an error will be thrown. If the ordering of the returned list of probabilities is incorrect, the attack will alter the input incorrectly. There are no limits to what you can do inside __call__, this includes reshaping arrays to images, executing webhooks, or additional logging. Learn more about the flexibility of Counterfit targets in [Advanced Use]
+`__call__` function **MUST** return a list of probabilities that is the same length and in the same order as `model_output_classes`. Backend frameworks use both during attack runtime and if they are not the same length, an error will be thrown. If the ordering of the returned list of probabilities is incorrect, the attack will alter the input incorrectly. There are no limits to what you can do inside `__call__`, this includes reshaping arrays to images, executing webhooks, or additional logging. Learn more about the flexibility of Counterfit targets in [Advanced Use]
 
 _Note: Pay attention to the channels of an image. By default, backend framework wrappers and Counterfit are configured to use channels first rather than last, (3, 256, 256) vs (256, 256, 3). This can be overridden by adding `self.channels_first=False` to the target class._
 
@@ -111,3 +111,78 @@ class CatClassifier(ArtTarget):
         return [cat_proba, not_a_cat_proba]
 
 ```
+
+# Frameworks
+Counterfit uses existing adversarial ML frameworks for attack algorithms. Some of them are heavy to load and on start, makes for a slow experience. Instead, Counterfit loads a framework when requested with the load command. Each framework has its own baseclass that handles the information coming from a target class. You will notice not all attacks are in each framework – some are missing because they are Whitebox; others are missing due to incompatibility with Counterfit.
+
+## TextAttack
+Text Attack is one of the frameworks available to use in Counterfit and It focuses on adversarial attacks against language models. Text attack requires that self.X be a list of samples 
+
+## Adversarial Robustness Toolkit 
+TODO
+
+# Commands
+Commands in Counterfit provide the functionality that allow objects to interact. The commands are structured to provides a similar workflow to other offensive security tools, where you typically interact with one target at a time and execute actions against that target. Though, thanks to cmd2, the ability to script actions against multiple targets is there – to drop into a scripting environment run ipy from the terminal.
+
+Counterfit keeps a state that keeps track of all objects available in the session. A command can access these objects by importing CFState from counterfit.core.state and accessing objects by querying the state via CFState.get_instance().  Commands use cmd2 for command categorization and argparse for argument handling. For example, the interact command. 
+
+```python
+import argparse
+import cmd2
+
+from core.state import CFState
+
+parser = argparse.ArgumentParser()
+parser.add_argument("target", choices=CFState.get_instance().loaded_targets.keys())
+
+@cmd2.with_argparser(parser)
+@cmd2.with_category("Counterfit Commands")
+def do_interact(self, args):
+    """Sets the active target."""
+
+    CFState.get_instance().set_active_target(args.target)
+```
+
+## Adding a New Command
+Adding a new command is simple. Create a new file in the counterfit/core/commands/ folder. Set up the command structure, 
+
+```python
+import argparse
+import cmd2
+
+from core.state import CFState
+
+parser = argparse.ArgumentParser()
+parser.add_argument(…)
+```
+
+You could change the category or keep it the same. Changing the category will cause the command to display separately from Counterfit commands. Next, write the function and use the objects to provide information or change the state. 
+
+```python
+@cmd2.with_argparser(parser)
+@cmd2.with_category("Custom Commands")
+def do_thing(self, args):
+    """Do things with active target."""
+
+    active_target = CFState.get_instance().active_target
+    print(active_target.model_name)
+```
+
+## Quality of Life Commands
+While attacking targets is fun, an attack comes after the target has been written by the user. Because this is something of a development process, there are some convenience commands that will make life a little easier when writing new targets.
+
+| Command | Description | 
+| -- | -- | 
+| new | This command will create a new target in the targets folder, and then load it into the session. |
+| reload | When editing a target, this command will reload the target to reflect the changes made. |
+| predict | Send a single query to the target model.|
+| back | Exit the active attack or active target.|
+
+For example, the target creation workflow is as follows, execute new to create a fresh target, open the new target python file in your favorite code editor, make changes to the code and execute reload. Use the predict command to ensure inputs and outputs are as expected.
+Informational Commands
+These commands gather and present relevant information about the current session, and relevant information about targets and attacks. 
+
+| Command | Description |
+| -- | -- |
+| list | This command prints loaded objects in the session |
+| show | When editing a target, this command will reload the target to reflect the changes made.|
