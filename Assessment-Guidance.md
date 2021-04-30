@@ -1,0 +1,52 @@
+Methodologies for attacks on other systems such as networks, software, and web applications exist. However, there is no such framework for ML systems. This document aims to formalize and enable organizations to start assessing their ML systems through the lens of information security. and will frame attacks in an operational setting. Additionally, as most consequential attacks happen against production systems, this document assumes the attacker has incomplete information about the target.
+ 
+## Defining the Attack Surface
+Before discussing attacks, it is helpful to define the attack surface. Machine learning systems refer to any system of which machine learning is part of. It is the combination and interaction of machine learning, supporting infrastructure, or downstream systems. This could refer to an MLOps pipeline, a webserver that hosts a model, or a service that consumes an output. The attack surface covers a broad range of technologies and systems that are better described in context of the machine learning development lifecycle, 
+
+| Phase | Description | Activity | Type | 
+| -- | -- | -- | -- |
+| Data Collection | Models require data to be trained. Data is usually collected from both public and platform sources with a specific model in mind. This is an ongoing process and data will continue to be collected from these sources.|
+| Data Processing | The collected data is processed in any number of ways before being introduced to an algorithm for both training and inference. |
+	Train
+Model Training	The processed data is then ingested by an algorithm and a model is trained.
+	Train
+Model Validation	After a model is trained, it is validated to ensure accuracy, robustness, explainability, or any number of other metrics.
+	Train
+Model Deployment	The trained model is embedded in a system for use in production. Machine learning is deployed in a wide variety of ways – inside autonomous vehicles, on a web API, in client-side applications.
+	Inference
+System Monitoring	Once the model has been deployed, the “system” is monitored. This includes aspects of the system that may not related to the ML model directly.  
+	Inference
+
+ 
+An attacker’s workflow should assume Blackbox access to a model such that interactions with a model are restricted to submitting inputs and observing outputs. Although, additional information about the model may have been discovered through documentation or reversing that would assist in creating a more effective attack (base model, input feature structures, etc.). The attacks below match the “activity type” from the machine learning development lifecycle above. A matching activity type indicates that the attack is relevant to the development phase. 
+
+| Attack | Description | Activity Type | 
+| -- | -- | -- | -- |
+| Functional Extraction | An adversary successfully copies a model functionality. | Inference |
+| Model Evasion | An adversary successfully causes a model to misclassify an input. | Inference |
+| Model Inversion | An adversary successfully recovers internal state information from the model such as trained weights. | Inference | 
+| Membership Inference | An adversary successfully recovers data the model was trained on. | Inference | 
+| Model Poisoning | An adversary successfully alters inputs to the model at train time. |
+| System Compromise | Traditional attacks against infrastructure components. | N/A | 
+
+## Functional Extraction
+With access to only inputs and outputs of a target model, it is possible to approximate the functionality of a target model. From an attack perspective it is not necessary to create a functional equivalent prior to attacking the online model, but it is preferable. The primary reason for this in most scenarios is inference traffic. 
+
+Depending on the model being targeted and any additional information gathered, an algorithmic attack could require thousands of queries to complete with no reasonable expectation of success. While creating a functional equivalent could also require thousands of queries, the queries “look” normal. The second reason to prefer creating an offline model is that most defenses are focused on detecting algorithmic attacks. Sending adversarial examples to the online model could increase detection rates and cut the attack short. 
+
+In both cases, logging mechanisms upstream from the model would be aware of the increased traffic, but it is better to look like a noisy client than a malicious one. A functionally equivalent model will provide an environment in which to test attacks without sending unnecessary traffic. 
+
+## Model Evasion
+The reason creating a functional equivalent model is the highest priority is because other than “stealing” the model which, a Model Evasion attack becomes possible and is cheap to do.  
+
+## Model Inversion
+Here, the attacker recovers the features used to train the model. A successful attack would result in an attacker being able to launch a Membership inference attack. This attack could result in compromise of private data. 
+
+## Membership Inference
+This attack can recover training data using inference. 
+
+## Model Poisoning
+There are several ways a model could become poisoned. It could be tainted public data, All model inputs can be poisoned – this includes, data, code, weights, training schedules, hyper-parameters. Depending on the technique for poisoning a model, this attack requires the most access to a system, or…
+
+## System Compromise
+Not in scope for this document. 
