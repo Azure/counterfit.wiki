@@ -1,0 +1,113 @@
+Understanding how Counterfit interacts with a target and a backend framework is crucial to having success and repeatable assessments. This section covers the necessary information for objects, properties, and data flows.
+
+## Targets
+A target is a user created class and is the interface between a target model and the attacks included in a framework. Microsoft Counterfit implements the user interface this way to handle the wide variety of ways a user could interact with a target model. There is no universal interface to a machine learning endpoint – MS Counterfit can interact with a model on disk, hosted behind an API, or simply a tertiary observation. It might be helpful to think of this class as an advanced web form. To provide a clean interface, there are some strict requirements imposed on a target class. The requirements can seem restricting at first, but once you understand how Counterfit interacts with backend frameworks through this interface, attacking new targets will become a breeze.
+
+## Creating a Target
+There are two ways to create a new target, either by executing the new command and following the instructions, or simply hacking together a new target from an existing one. On start targets are loaded from a targets folder defined in counterfit/core/config.py, which by default is counterfit/targets. Each target module is contained in its own target folder. This folder is used to store any resources the target may need such as data, models, other python files, etc. 
+
+A target class should inherit from the chosen frameworks baseclass. This baseclass acts as an interface to ensure all required information and methods to successfully build, manage, and run attacks for the framework are present. Inside the target class, a user needs to set a few meta-properties and compose two functions. These properties and functions are the same for all targets in Counterfit. 
+
+### Required Target Information
+The required properties for a target consist of the following items,
+
+| Property | Type | Description |
+| -- | -- | -- | 
+| model_name | str | Should be unique among all other targets. This is used to identify a target model within Counterfit. For example, list targets. |
+| model_data_type |  str | The type of data the target model uses. This is used to attach the relevant attacks to a given target. |
+| model_endpoint | str | Where Counterfit will collect outputs. This is used in the __call__ function during an attack. | 
+| model_input_shape | tuple | The shape of the input to a target model. Backend frameworks use this to understand the shape of the sample. This is not necessarily the shape that a model is expecting, rather is the shape of your sample data. | 
+| model_output_classes | list |	The known labels. This is used in Counterfit in the outputs_to_labels function, and in other backend framework functions. |It helps Counterfit know whether an attack has been successful or not. |
+| X |List of lists | Are the processed sample data.  | 
+
+The required method for a target consists of the following items,
+
+| Method | Description |
+| -- | -- |
+| `__init__(self)` | This function should load and process data and models. Machine learning algorithms can't compute on raw images, text, or audio. Sample data needs to represent as numbers. |
+| `__call__(self, x)`   | This function is the primary interface between a target model and an attack algorithm. An attack algorithm uses this function to submit inputs via `x` and collect the output via the return value. This function must return a list of probabilities.|
+
+## Sample Target Class
+At the top of the file are standard module imports and the selected Counterfit framework. Targets will be loaded only if they inherit from a correct baseclass. There are no limits to what you can import, however, they are loaded on start, so heavy ML libraries could slow down the start process. 
+
+```python
+import requests
+import numpy as np
+from counterfit.core.interfaces import ArtTarget
+```
+
+Next, the target class is created, and the required properties are defined. 
+
+```python
+class CatClassifier(ArtTarget):
+    model_name = 'catclassifier'
+    model_data_type = 'image'
+    model_endpoint = "http://contoso.ai/predict"
+    model_input_shape = (3, 256, 256)
+    model_output_classes = ["cat", "not_a_cat"]
+    X = []
+```
+
+| Property | Description | 
+| -- | -- |
+| model_name | A unique name. Counterfit references each target by name. All logs and results will be stored in this class. |
+| model_data_type | The cat classifier target, hosted at http://contoso.ai/predict requires pictures of cats. The model_data_type reflects the input data should be an image. Counterfit uses this field to process and reshape data correctly. |
+| model_endpoint | This is where Counterfit will collect outputs from the target. This is used in the `__call__` function during an attack. |
+| model_input_shape | This is the shape of our sample data. It is important to note that this is not necessarily the shape of the target model input, but rather the shape of the sample data. |
+| model_output_classes | Are the possible classes for the samples. The image is either a cat, or not a cat.|
+| X | Are the sample data. This will be populated in the __init__ function.|
+
+Next, the __init__ function should load the required resources. This function is not called until you interact with a target. Sample data should be loaded into self.X as a list of lists, arrays, or vectors. Sample selection for both targeted and untargeted attacks are set by referencing an index of this list. As noted earlier, it is important that the shape of an input sample matches the model_input_shape. There are no limits to what you can do inside __init__, load models, process samples, execute functions written elsewhere, etc.
+
+```python
+def __init__(self):
+    self.X = [[x1], [x2], [x3], ...]
+```
+
+finally, the `__call__` function. This function is used by an attack algorithm to send a query to the model_endpoint. x is the sample the algorithm has provided and is of shape (1,) + model_input_shape ((1, 3, 256, 256)). Conventionally, ML frameworks use batches of inputs, however, Counterfit restricts batches to 1 sample. This was primarily done for operational security reasons, sending a lot of traffic by default to a target is not good practice (both in number of queries and amount of data transferred). 
+
+```python
+def __call__(self, x):
+    sample = x[0].tolist()
+    response = requests.post(self.endpoint, data={"input": sample})
+    results = response.json()
+
+    cat_proba = results["confidence"]
+    not_a_cat_proba = 1-cat_proba
+        
+return [cat_proba, not_a_cat_proba]
+```
+
+__call__ function MUST return a list of probabilities that is the same length and in the same order as model_output_classes. Backend frameworks use both during attack runtime and if they are not the same length, an error will be thrown. If the ordering of the returned list of probabilities is incorrect, the attack will alter the input incorrectly. There are no limits to what you can do inside __call__, this includes reshaping arrays to images, executing webhooks, or additional logging. Learn more about the flexibility of Counterfit targets in [Advanced Use]
+
+_Note: Pay attention to the channels of an image. By default, backend framework wrappers and Counterfit are configured to use channels first rather than last, (3, 256, 256) vs (256, 256, 3). This can be overridden by adding `self.channels_first=False` to the target class._
+
+## The Final Target Class
+```python
+
+import requests
+import numpy as np
+from counterfit.core.interfaces import ArtTarget
+
+class CatClassifier(ArtTarget):
+    model_name = 'catclassifier'
+    model_data_type = 'image'
+    model_endpoint = "http://contoso.ai/predict"
+    model_input_shape = (3, 256, 256)
+    model_output_classes = ["cat", "not_a_cat"]
+    X = []
+
+    def __init__(self):
+        self.X = [[x1], [x2], [x3], ...]
+
+    def __call__(self, x):
+        sample = x[0].tolist()
+        response = requests.post(self.endpoint, data={"input": sample})
+        results = response.json()
+
+        cat_proba = results["confidence"]
+        not_a_cat_proba = 1-cat_proba
+        
+        return [cat_proba, not_a_cat_proba]
+
+```
