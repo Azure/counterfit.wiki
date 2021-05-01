@@ -14,13 +14,13 @@
 
 
 [introduction]: https://github.com/myproject/wiki/Home
-[installation]: https://github.com/myproject/wiki/Technical-documentation
-[basic_use]: https://github.com/myproject/wiki/Technical-documentation
-[internals]: https://github.com/myproject/wiki/User-manual
-[targets]: https://github.com/myproject/wiki/User-manual
-[frameworks]: https://github.com/myproject/wiki/User-manual
-[commands]: https://github.com/myproject/wiki/User-manual
-[tutorials]: https://github.com/myproject/wiki/User-manual
+[installation]: https://github.com/myproject/wiki/Installation
+[basic_use]: https://github.com/Azure/counterfit/wiki/Basic-Use
+[internals]: https://github.com/myproject/wiki/Internals
+[targets]: https://github.com/myproject/wiki/Targets
+[frameworks]: https://github.com/myproject/wiki/frameworks
+[commands]: https://github.com/myproject/wiki/Commands
+[tutorials]: https://github.com/myproject/wiki/Tutorials
 [advanced_use]: https://github.com/Azure/counterfit/wiki/Advanced-Use
-[assessment_guidance]: https://github.com/myproject/wiki/User-manual
-[defensive_guidance]: https://github.com/myproject/wiki/User-manual
+[assessment_guidance]: https://github.com/Azure/counterfit/wiki/Assessment-Guidance
+[defensive_guidance]: https://github.com/myproject/wiki/Defensive-Guidance
