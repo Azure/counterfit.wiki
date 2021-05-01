@@ -21,6 +21,6 @@
 [frameworks]: https://github.com/myproject/wiki/User-manual
 [commands]: https://github.com/myproject/wiki/User-manual
 [tutorials]: https://github.com/myproject/wiki/User-manual
-[advanced_use]: https://github.com/myproject/wiki/User-manual
+[advanced_use]: https://github.com/Azure/counterfit/wiki/Advanced-Use
 [assessment_guidance]: https://github.com/myproject/wiki/User-manual
 [defensive_guidance]: https://github.com/myproject/wiki/User-manual
