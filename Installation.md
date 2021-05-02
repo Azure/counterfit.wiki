@@ -11,6 +11,7 @@ The easiest way to get started is to use Docker or the Azure button above (which
 ```
 $> conda create -n counterfit-venv python=3.7
 $> conda activate counterfit-venv
+$> (conda activate) git clone https://github.com/Azure/counterfit.git
 $> (counterfit-venv) pip install -r requirements.txt
 $> (counterfit-venv) python counterfit.py
 ```
