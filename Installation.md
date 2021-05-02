@@ -32,7 +32,7 @@ $> (counterfit-venv) pip install -r requirements.txt
 ## Ubuntu and Windows
 1. Clone the repository and install the requirements.
 ```
-$> git clone <repo>
+$> git clone https://github.com/Azure/counterfit.git
 $> cd counterfit
 $> pip install -r requirements.txt
 $> python counterfit.py
