@@ -3,30 +3,25 @@ Methodologies for attacks on other systems such as networks, software, and web a
 ## Defining the Attack Surface
 Before discussing attacks, it is helpful to define the attack surface. Machine learning systems refer to any system of which machine learning is part of. It is the combination and interaction of machine learning, supporting infrastructure, or downstream systems. This could refer to an MLOps pipeline, a webserver that hosts a model, or a service that consumes an output. The attack surface covers a broad range of technologies and systems that are better described in context of the machine learning development lifecycle, 
 
-| Phase | Description | Activity | Type | 
-| -- | -- | -- | -- |
-| Data Collection | Models require data to be trained. Data is usually collected from both public and platform sources with a specific model in mind. This is an ongoing process and data will continue to be collected from these sources.|
-| Data Processing | The collected data is processed in any number of ways before being introduced to an algorithm for both training and inference. |
-	Train
-Model Training	The processed data is then ingested by an algorithm and a model is trained.
-	Train
-Model Validation	After a model is trained, it is validated to ensure accuracy, robustness, explainability, or any number of other metrics.
-	Train
-Model Deployment	The trained model is embedded in a system for use in production. Machine learning is deployed in a wide variety of ways – inside autonomous vehicles, on a web API, in client-side applications.
-	Inference
-System Monitoring	Once the model has been deployed, the “system” is monitored. This includes aspects of the system that may not related to the ML model directly.  
-	Inference
+| Phase | Description | Activity Type | 
+| -- | -- | -- |
+| Data Collection | Models require data to be trained. Data is usually collected from both public and platform sources with a specific model in mind. This is an ongoing process and data will continue to be collected from these sources.| Train |
+| Data Processing | The collected data is processed in any number of ways before being introduced to an algorithm for both training and inference. |Train |
+| Model Training | The processed data is then ingested by an algorithm and a model is trained. | Train |
+| Model Validation | After a model is trained, it is validated to ensure accuracy, robustness, explainability, or any number of other metrics. | Train |
+| Model Deployment | The trained model is embedded in a system for use in production. Machine learning is deployed in a wide variety of ways – inside autonomous vehicles, on a web API, in client-side applications. | Inference |
+| System Monitoring | Once the model has been deployed, the “system” is monitored. This includes aspects of the system that may not related to the ML model directly. | Inference | 
 
  
 An attacker’s workflow should assume Blackbox access to a model such that interactions with a model are restricted to submitting inputs and observing outputs. Although, additional information about the model may have been discovered through documentation or reversing that would assist in creating a more effective attack (base model, input feature structures, etc.). The attacks below match the “activity type” from the machine learning development lifecycle above. A matching activity type indicates that the attack is relevant to the development phase. 
 
 | Attack | Description | Activity Type | 
-| -- | -- | -- | -- |
+| -- | -- | -- |
 | Functional Extraction | An adversary successfully copies a model functionality. | Inference |
 | Model Evasion | An adversary successfully causes a model to misclassify an input. | Inference |
 | Model Inversion | An adversary successfully recovers internal state information from the model such as trained weights. | Inference | 
 | Membership Inference | An adversary successfully recovers data the model was trained on. | Inference | 
-| Model Poisoning | An adversary successfully alters inputs to the model at train time. |
+| Model Poisoning | An adversary successfully alters inputs to the model at train time. | Train |
 | System Compromise | Traditional attacks against infrastructure components. | N/A | 
 
 ## Functional Extraction
