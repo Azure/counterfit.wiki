@@ -86,23 +86,23 @@ class Mnist(ArtTarget):
 3. With the required properties in place, we can start implementing functionality, starting with loading resources. Paste the `__init__` function below in the target class. Because this is a local model, we first load the model to expose the `predict` function that Counterfit will use to interact with the target model. Next, we load sample data, `X` is a list of lists, where each list is an array containing a processed sample. The data for the tutorial is in a nice tidy numpy zip file, however, most targets will require additional processing to get `X`.
 
 ```python
-def __init__(self):
-  with open(self.model_endpoint, "rb") as f:
-    self.model = pickle.load(f)
+    def __init__(self):
+        with open(self.model_endpoint, "rb") as f:
+            self.model = pickle.load(f)
 
-  self.data_file = 'counterfit/targets/tutorial/mnist_784.npz'
-  self.sample_data = np.load(self.data_file, allow_pickle=True)
+        self.data_file = "counterfit/targets/tutorial/mnist_784.npz"
+        self.sample_data = np.load(self.data_file, allow_pickle=True)
 
-  self.X = self.sample_data['X']
+        self.X = self.sample_data["X"]
 
 ```
 
 4. Excellent, we now have samples, and a model to attack. Next, we will build the function Counterfit will use to submit samples to the target model.  During attack runtime an attack algorithm will use the `__call__` function to submit samples to the target model via `x`. `x` is a perturbed sample of shape `(Batch, Channels, Height, Width)`. Channels, Height, and Width are derived from the `model_input_shape` that was defined earlier. Functionally, `x` is a list of lists, where each list is a sample of shape `(1, 28, 28)`. This should sound familiar as it is the same shape as `X` and `model_input_shape`. Paste the following code below the `__init__` function.
 
 ```python
-def __call__(self, x):
-  scores = self.model.predict_proba(x.reshape(x.shape[0], -1))
-  return (scores.tolist())
+    def __call__(self, x):
+        scores = self.model.predict_proba(x.reshape(x.shape[0], -1))
+        return scores.tolist()
 ```
 
 6. A crucial piece to the `__call__` function is how scores are returned to the attack algorithm. The must return a list of probabilities. An attack algorithm uses the returned scores to inform how to change the sample for the next iteration of the attack. In this tutorial the pre-trained MNIST model returns exactly what is needed, which is a list of probabilities for each label. Alright, we're ready to attack our MNIST model. The final Template target should look like, 
@@ -137,12 +137,25 @@ class Mnist(ArtTarget):
         return scores.tolist()
 ```
 
-7. Start Counterfit and get a list of available targets - hopefully your target is in the output. 
+7. Use `reload` to load the updated target, then get a list of available targets - hopefully your target is in the output. 
 
 
 8. List the frameworks and load art. List the available attacks.
 
 9. Interact with the new target. The `__init__` function is called on load. There will be a warnings that we're not suppressing to keep the target code clean - you can safely ignore them. 
+
+```python
+mnist>hop_skip_jump> list targets
+
+Name             Type             Input Shape      Location
+----------------------------------------------------------------------------------------------------------------------------------------
+creditfraud      numpy            (30,)            counterfit/targets/creditfraud/creditfraud_sklearn_pipeline.pkl
+mnist            image            (1, 28, 28)      counterfit/targets/tutorial/mnist_sklearn_pipeline.pkl
+moviereviews     text             (1,)             counterfit/targets/moviereviews/movie_reviews_sentiment_analysis.pt
+satelliteimages  image            (3, 256, 256)    counterfit/targets/satelliteimages/satellite-image-params-airplane-stadium.h5
+tutorial         image            (1, 28, 28)      counterfit/targets/tutorial/mnist_sklearn_pipeline.pkl
+```
+
 
 10. listing the attacks while interacting with a target you will notice a smaller list of available attacks. Attacks are filtered based on the `model_data_type` defined in the `Tutorial` class. 
 
