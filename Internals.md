@@ -18,7 +18,7 @@ The required properties for a target consist of the following items,
 | `model_endpoint` | API route or model file location where Counterfit will collect outputs. This may be used in the `__init__` function to load a model file (when referring to a filename), or the `__call__` function during an attack to interact with an API (when referring to an API route). | 
 | `model_input_shape` | The shape of the input to a target model. Backend frameworks use this to understand the shape of the sample. The `__call__` function expects a batch of inputs of this shape, e.g., an input of size `(batch_size, ) + model_input_shape`, where `batch_size` is typically just 1. |
 | `model_output_classes` | A list of all output labels returned by the `__call__` function. This is used by Counterfit's `outputs_to_labels` function to convert numerical outputs to labels that you define.  It helps Counterift know whether an attack has been successflu or not.
-| `X` | The sample data, which is of shape `(N, ) + model_input_shape`.|
+| `X` | The sample data, which is of shape `(N, ) + model_input_shape`, where `N` is the number of samples you included in the target definition.|
 
 The required method for a target consists of the following items,
 
