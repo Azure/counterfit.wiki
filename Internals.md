@@ -213,8 +213,9 @@ While attacking targets is fun, an attack comes after the target has been writte
 | predict | Send a single query to the target model.|
 | back | Exit the active attack or active target.|
 
-For example, the target creation workflow is as follows, execute new to create a fresh target, open the new target python file in your favorite code editor, make changes to the code and execute reload. Use the predict command to ensure inputs and outputs are as expected.
-Informational Commands
+For example, the target creation workflow is as follows, execute `new` to create a fresh target, open the new target python file in your favorite code editor, make changes to the code and execute `reload`. Use the `predict` command to ensure inputs and outputs are as expected.
+
+## Informational Commands
 These commands gather and present relevant information about the current session, and relevant information about targets and attacks. 
 
 | Command | Description |
