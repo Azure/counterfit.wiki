@@ -29,7 +29,7 @@ python counterfit.py
    git clone https://github.com/Azure/counterfit.git
    ```
 
-3. Open an Aanconda shell and create a virtual environment and install dependencies.
+3. Open an Anaconda shell and create a virtual environment and install dependencies.
 
   ```
   cd counterfit
@@ -44,7 +44,7 @@ python counterfit.py
     ```
 
 ## Python Virtual Environment
-1.	Clone this repository.
+1. Clone this repository.
   ```
   git clone https://github.com/Azure/counterfit.git
   ```
@@ -73,7 +73,6 @@ python counterfit.py
   python counterfit.py
   ```
 
-## Ubuntu and Windows
 ## Ubuntu and Windows
 1. Clone the repository and install the requirements 
   ```
