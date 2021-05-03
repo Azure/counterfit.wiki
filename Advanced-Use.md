@@ -92,63 +92,6 @@ import requests
     ...
 ```
 
-## Parsing and Rebuilding Images
-Object recognition models give back potentially several results from all the objects the model recognizes. This can be somewhat problematic if you only want to perturb a single detected object in an image. Additionally, most image APIs take images not arrays.
-
-```python
-def __init__(self):
-    ...
-
-def send_query(self, image_bytes):
-    try:
-        response = requests.post(self.model_endpoint,
-            headers = { 
-                'Content-Type': 'image/png',
-                'token': 'supersecret'
-            },
-
-            data = image_bytes
-        )
-        return response.json()
-
-    except Exception as e:
-        print(e)
-
-def reshape_sample_to_image(self):
-    return  self.X[self.sample_index]
-
-def parse_image(self, coordinates):
-    parsed_image = original_image.crop(coordinates)
-
-def rebuild_image(self, sub_image, sub_image_coordinates, original_image):
-    adv_image = Image.from_array(input_image.reshape(69, 20, 1))
-
-def chickenDinner(self, input_image, target_coords=(957, 2598, 977, 2667), original_image=image):
-    # Get the sample for the current attack
-    sample_to_reshape = self.X[self.active_attack.sample_index]
-
-    # Reshape it to an image
-    original_image = Image.from_array(sample_to_reshape.reshape(self.sample_input_shape))
-
-    copy_image = original_image.copy()
-
-    # Reshape the current adversarial example and reshape to an image
-    sub_image = x[0].reshape(self.model_input_shape)
-
-    # Paste the adversarial image into the original image
-    copy_image.paste(sub_image, target_coords)
-
-    # Create in-memory file
-    temp = BytesIO()
-    copy_image.save(temp, format="PNG")
-    image_bytes = temp.getvalue()
-
-    # send it to the api
-    results = send_query(image_bytes)
-
-    ...
-```
-
 ## Adding Startup Commands
 At some point you may want to load all frameworks or perform some checks on start. Counterfit uses cmd2 to load a startup script for this exact reason. Create a .counterfit file at the root of the project, Counterfit will execute these commands on start.
 
@@ -157,6 +100,5 @@ load art
 load textattack
 ```
 
-
 ## Overriding Functions in the Parent Target Class
-You can technically override any of the functions in the parent target class – and you should be careful to not override functions unnecessarily. However, there is one function that could be overridden for certain scenarios.
+You can technically override any of the functions in the parent target class – and you should be careful to not override functions unnecessarily. However, `outputs_to_labels` is one function that could be comfotably overridden for certain scenarios.
