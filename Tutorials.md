@@ -57,7 +57,7 @@ class Mnist(ArtTarget):
 - `model_name` and `model_data_type` were taken care of during new target creation. 
 - `model_endpoint` is where Counterfit will collect outputs from the target model. We will use the `mnist_sklearn_pipeline.pkl` pre-trained model found in the tutorial folder. 
 - `model_input_shape` is the input shape of the target model, which is a known `(1, 28, 28)`. 
-- `model_output_classes` are the output classes of the model, which is a known `[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]`. 
+- `model_output_classes` are the output classes of the model, which is a known `["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]`. 
 
 After filling in the blanks with the information above, the target class should look like the following,
 
