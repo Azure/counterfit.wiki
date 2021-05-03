@@ -116,14 +116,45 @@ class CatClassifier(ArtTarget):
 Counterfit uses existing adversarial ML frameworks for attack algorithms. Some of them are heavy to load and on start, makes for a slow experience. Instead, Counterfit loads a framework when requested with the load command. Each framework has its own baseclass that handles the information coming from a target class. You will notice not all attacks are in each framework – some are missing because they are Whitebox; others are missing due to incompatibility with Counterfit.
 
 ## TextAttack
-Counterfit includes a number of black-box attacks against text models from the TextAttack  framework. These attacks are parameterless, so that the user need only set a target_sample when running an attack.
+Counterfit includes a number of blackbox attacks against text models from the TextAttack framework. These attacks have no parameters and the user need only set a `target_sample` when running an attack. TextAttack requires that `self.X` be a list of sentences to be used as input to a model.
 
-TextAttack requires that self.X be a list of sentences to be used as input to a model.
-
-When implementing a target for Textattack, please note that TextAttack currently expects that model_output_classes to be a list of ordered integers beginning at 0 (e.g., [0, 1, 2]) rather than a list of labels (e.g., ['cat', 'dog', 'horse']). This is because it uses the class label as an index.
+When implementing a target for Textattack, please note that TextAttack currently expects that `model_output_classes` to be a list of ordered integers beginning at 0 (e.g., [0, 1, 2]) rather than a list of labels (e.g., ['cat', 'dog', 'horse']). This is because it uses the class label as an index.
 
 ## Adversarial Robustness Toolkit 
-TODO
+Counterfit includes a number of blackbox evasion attacks suitable for targets of the 'numpy' or 'image' data type using the Adversarial Robustness Toolbox (ART) . ART expects `self.X` to be a list of lists, that is, each row in the list corresponds to an input sample, and each input sample is a list of numbers or images. Thus, it's typical that `self.X` is an array of dimensions (N, dim) (for numpy), (N, channels, height, width) for image with channels_first=True) (default), or (N, height, width, channels) for image with channels_first=False.
+
+ART attacks have parameters that may be set to adjust how the algorithm interacts with a target model. Detailing the parameters for each algorithm is out of the scope of this document. Users may use `show info` to learn more about an attack algorithm and its parameters.
+
+```
+creditfraud>hop_skip_jump> show info --attack hop_skip_jump
+
+Attack Information
+-----------------------------------------------------------------------------------------------------------
+              attack name  hop_skip_jump
+              attack type  evasion
+          attack category  blackbox
+              attack tags  ['image', 'numpy']
+         attack framework  art
+              attack docs   Implementation of the HopSkipJump attack from Jianbo et al. (2019). This is a
+                           powerful black-box attack that   only requires final class prediction, and is an
+                           advanced version of the boundary attack. | Paper link:
+                           https://arxiv.org/abs/1904.02144
+
+Attack Parameter (type)      Default
+---------------------------------------
+          targeted (bool)  False
+               norm (int)  2
+           max_iter (int)  50
+           max_eval (int)  10000
+          init_eval (int)  100
+          init_size (int)  100
+       sample_index (int)  0
+       target_class (int)  0
+```
+
+In this case, the help shows that more information about `hop_skip_jump` can be gleaned by reading the [academic paper](https://arxiv.org/abs/1904.02144) . 
+
+_Note that `sample_index` and` target_class` are properties of all attacks. In particular `target_class` may only be used by some algorithms that support a targeted attack, and in cases where targeted is set to be `True`._
 
 # Commands
 Commands in Counterfit provide the functionality that allow objects to interact. The commands are structured to provides a similar workflow to other offensive security tools, where you typically interact with one target at a time and execute actions against that target. Though, thanks to cmd2, the ability to script actions against multiple targets is there – to drop into a scripting environment run ipy from the terminal.
