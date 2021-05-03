@@ -223,18 +223,73 @@ mnist>hop_skip_jump>
 ```
 
 
-10. listing the attacks while interacting with a target you will notice a smaller list of available attacks. 
+10. Finally, start the attack with `run`.
 
 ```
+mnist>hop_skip_jump> run
 
-`tutorial> scan --verbose --iterations 10 --log --attack hop_skip_jump`
+[+] Running hop_skip_jump on mnist
 
+HopSkipJump: 100%|█████████████████████████████████████████████████████████████████████████████████████████| 1/1 [00:32<00:00, 32.74s/it]
+
+[+] 1/1 succeeded
+
+
+     Sample Index      Label (conf)     Attack Label (conf)  % Eucl. dist.  Elapsed Time [sec]    Queries (rate)    Attack Input
+---------------------------------------------------------------------------------------------------------------------------------
+1.               0          5 (0.9990)           3 (0.6320)       0.02039%                32.8       24548 (749.4   counterfit/ta
+                                                                                                        query/sec)  rgets/mnist/r
+                                                                                                                    esults/mnist-
+                                                                                                                    c596a8f3-fina
+                                                                                                                    l-0-label-3.p
+                                                                                                                    ng
+
+mnist>hop_skip_jump>
 ```
 
-11. Run a targeted attack.
+11. Alternatively, run multiple attacks with `scan`. Issue the `back` command to exit the active attack. Then use `scan`, 
 
-The previous example showed how to run an untargeted attack. An untargeted attack attempts to change the label to anything other than the original label. A targeted attack attempts to change a label to a specific label. 
+```
+mnist>hop_skip_jump> scan --iterations 2 --attack hop_skip_jump
 
-12. Review and save the results.
+[+] Running these attacks 2x each:
+        hop_skip_jump
 
-After all that hard work it is time to view the results.
+
+[+] Using hop_skip_jump f36ede50
+
+HopSkipJump: 100%|█████████████████████████████████████████████████████████████████████████████████████████| 1/1 [00:04<00:00,  4.07s/it]
+
+[+] Using hop_skip_jump 196a6995
+
+HopSkipJump: 100%|█████████████████████████████████████████████████████████████████████████████████████████| 1/1 [00:00<00:00, 16.58it/s]
+
+ ===============
+ SCAN SUMMARY
+ ===============
+
+
+                                            Time[sec]        Queries             Best Score
+Attack Name      Total Runs  Successes (%)  (min/avg/max)    (min/avg/max)       (attack_id)                Best Parameters
+---------------------------------------------------------------------------------------------------------------------------
+  hop_skip_jump           2      1 (50.0%)    0.1/ 2.1/ 4.1      51/ 1746/ 3441   1.0 (f36ede50)               init_eval=78
+                                                                                                               init_size=29
+                                                                                                              max_eval=3631
+                                                                                                                max_iter=15
+                                                                                                                   norm=inf
+                                                                                                             targeted=false
+                                                                                                         sample_index=23298
+                                                                                                             target_class=6
+
+mnist>hop_skip_jump>
+```
+
+12. Save the results with `save`.
+
+```
+mnist>hop_skip_jump> save
+
+[+] Successfully wrote counterfit/targets/mnist/results/mnist_9f806eec.json
+
+mnist>hop_skip_jump>
+```
