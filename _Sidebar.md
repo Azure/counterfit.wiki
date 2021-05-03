@@ -18,8 +18,8 @@
 [basic_use]: https://github.com/Azure/counterfit/wiki/Basic-Use
 [internals]: https://github.com/Azure/counterfit/wiki/Internals
 [targets]: #Targets
-[frameworks]: https://github.com/Azure/counterfit/wiki/frameworks
-[commands]: https://github.com/Azure/counterfit/wiki/Commands
+[frameworks]: #Frameworks
+[commands]: #Commands
 [tutorials]: https://github.com/Azure/counterfit/wiki/Tutorials
 [advanced_use]: https://github.com/Azure/counterfit/wiki/Advanced-Use
 [assessment_guidance]: https://github.com/Azure/counterfit/wiki/Assessment-Guidance
