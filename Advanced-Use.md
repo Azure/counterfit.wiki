@@ -101,4 +101,16 @@ load textattack
 ```
 
 ## Overriding Functions in the Parent Target Class
-You can technically override any of the functions in the parent target class – and you should be careful to not override functions unnecessarily. However, `outputs_to_labels` is one function that could be comfotably overridden for certain scenarios.
+You can technically override any of the functions in the parent target class – and you should be careful to not override functions unnecessarily. However, `outputs_to_labels` is one function that could be comfortably overridden for certain scenarios.  
+
+A primary reason to override `outputs_to_labels` is to incorporate any knowledge you have about the decision threshold for a target model.  By default, `outputs_to_labels` in the parent class reports the class with highest confidence as the model output.  For two classes, that corresponds to an implicit threshold of 0.5, for three classes it corresponds to an implicit threshold of 0.3333, etc.
+
+As an example, suppose you learn through you investigations that a fraud classifier reports `fraudulent` only when confidence score exceeds 0.9.  In this case, you could override `outputs_to_labels` as follows:
+
+```python
+def outputs_to_labels(self, output, threshold=0.9):
+  output = np.atleast_2d(output)
+  return ['fraudulent' if score[0] > threshold else 'benign' for score in output]
+```
+
+
