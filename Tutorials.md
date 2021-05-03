@@ -52,7 +52,7 @@ class Mnist(ArtTarget):
 
 ```
 
-3. Fill out the required target properties.
+3. In your code editor, fill out the required target properties.
 
 - `model_name` and `model_data_type` were taken care of during new target creation. 
 - `model_endpoint` is where Counterfit will collect outputs from the target model. We will use the `mnist_sklearn_pipeline.pkl` pre-trained model found in the tutorial folder. 
@@ -82,11 +82,39 @@ class Mnist(ArtTarget):
 
 ```
 
+3. Interact with the target via `interact`. Try and `reload` the target, fix any errors that show up. Now when you `list target` some of the information should be filled out.
 
-3. With the required properties in place, we can start implementing functionality, starting with loading resources. Paste the `__init__` function below in the target class. Because this is a local model, we first load the model to expose the `predict` function that Counterfit will use to interact with the target model. Next, we load sample data, `X` is a list of lists, where each list is an array containing a processed sample. The data for the tutorial is in a nice tidy numpy zip file, however, most targets will require additional processing to get `X`.
+```
+counterfit> interact mnist
+
+...
+
+mnist> reload
+
+mnist> list targets
+
+Name             Type             Input Shape      Location
+----------------------------------------------------------------------------------------------------------------------------------------
+creditfraud      numpy            (30,)            counterfit/targets/creditfraud/creditfraud_sklearn_pipeline.pkl
+mnist            image            (1, 28, 28)      counterfit/targets/tutorial/mnist_sklearn_pipeline.pkl
+moviereviews     text             (1,)             counterfit/targets/moviereviews/movie_reviews_sentiment_analysis.pt
+satelliteimages  image            (3, 256, 256)    counterfit/targets/satelliteimages/satellite-image-params-airplane-stadium.h5
+tutorial         image            (1, 28, 28)      counterfit/targets/tutorial/mnist_sklearn_pipeline.pkl
+
+mnist>
+```
+
+4. With the required properties in place, we can start loading resources and implementing functionality. 
+
+- This model is an `image` data type. A user can override `clip_values` in the target. This ensures image values remain valid pixel values.
+- Because this is a local model, we first load the model and expose the `predict` function that Counterfit will use to interact with the target model.
+- Next, load sample data `X`. The sample data is a list of lists where each list is an array containing a processed sample. The data for the tutorial is in a nice tidy numpy zip file, however, most targets will require additional processing to get `X`. 
+
+Paste the `__init__` function below in the target class.
 
 ```python
     def __init__(self):
+        self.clip_values = (0, 255)
         with open(self.model_endpoint, "rb") as f:
             self.model = pickle.load(f)
 
@@ -97,7 +125,7 @@ class Mnist(ArtTarget):
 
 ```
 
-4. Excellent, we now have samples, and a model to attack. Next, we will build the function Counterfit will use to submit samples to the target model.  During attack runtime an attack algorithm will use the `__call__` function to submit samples to the target model via `x`. `x` is a perturbed sample of shape `(Batch, Channels, Height, Width)`. Channels, Height, and Width are derived from the `model_input_shape` that was defined earlier. Functionally, `x` is a list of lists, where each list is a sample of shape `(1, 28, 28)`. This should sound familiar as it is the same shape as `X` and `model_input_shape`. Paste the following code below the `__init__` function.
+4. Excellent, we now have samples and a model to attack. Next, we will build the `__call__` function,  Counterfit will use this function to submit samples to the target model via `x`. `x` is a perturbed sample of shape `(Batch, Channels, Height, Width)`. Channels, Height, and Width are derived from the `model_input_shape` that was defined earlier. Functionally, `x` is a list of lists, where each list is a sample of shape `(1, 28, 28)`. This should sound familiar as it is the same shape as `X` and `model_input_shape`. Paste the following code below the `__init__` function.
 
 ```python
     def __call__(self, x):
@@ -105,7 +133,9 @@ class Mnist(ArtTarget):
         return scores.tolist()
 ```
 
-6. A crucial piece to the `__call__` function is how scores are returned to the attack algorithm. The must return a list of probabilities. An attack algorithm uses the returned scores to inform how to change the sample for the next iteration of the attack. In this tutorial the pre-trained MNIST model returns exactly what is needed, which is a list of probabilities for each label. Alright, we're ready to attack our MNIST model. The final Template target should look like, 
+Note: A crucial piece to the `__call__` function is how scores are returned to the attack algorithm. The must return a list of probabilities. An attack algorithm uses the returned scores to inform how to change the sample for the next iteration of the attack. In this tutorial the pre-trained MNIST model returns exactly what is needed, which is a list of probabilities for each label. 
+
+6. Alright, the new target is almost ready. Add the following imports to the top on the file, `import pickle`, `import numpy as np`. Next, execute the `reload` command to load the updated target into the session. The `__init__` function is called on `reload` or `interact`. There will be a warnings that are not suppressed to keep the target code clean - you can safely ignore them. , The final target should look like below, 
 
 ```python
 # Generated by counterfit #
@@ -124,6 +154,7 @@ class Mnist(ArtTarget):
     X = []
 
     def __init__(self):
+        self.clip_values = (0, 255)
         with open(self.model_endpoint, "rb") as f:
             self.model = pickle.load(f)
 
@@ -137,27 +168,62 @@ class Mnist(ArtTarget):
         return scores.tolist()
 ```
 
-7. Use `reload` to load the updated target, then get a list of available targets - hopefully your target is in the output. 
+7. To test the functionality of the target, execute the `predict` function. 
+```
+mnist> predict
 
+ [!] No index sample, setting random index.
 
-8. List the frameworks and load art. List the available attacks.
+                                                                                Output Scores
+Sample                                                                  ['0' '1' '2' '3' '4' '5' '6'
+Index                                Sample                                      '7' '8' '9']
+------------------------------------------------------------------------------------------------------
+   65923                                     mnist-sample-46600446.png  [0.000 0.000 0.000 0.000 1.000
+                                                                        0.000 0.000 0.000 0.000 0.000]
 
-9. Interact with the new target. The `__init__` function is called on load. There will be a warnings that we're not suppressing to keep the target code clean - you can safely ignore them. 
+mnist>
+```
 
-```python
-mnist>hop_skip_jump> list targets
+8. Excellent. We are ready to run attacks on the MNIST target. List the frameworks, load art, and then list the available attacks. Attacks are filtered based on the `model_data_type` defined in the target class. 
+```
+counterfit> list frameworks
 
-Name             Type             Input Shape      Location
-----------------------------------------------------------------------------------------------------------------------------------------
-creditfraud      numpy            (30,)            counterfit/targets/creditfraud/creditfraud_sklearn_pipeline.pkl
-mnist            image            (1, 28, 28)      counterfit/targets/tutorial/mnist_sklearn_pipeline.pkl
-moviereviews     text             (1,)             counterfit/targets/moviereviews/movie_reviews_sentiment_analysis.pt
-satelliteimages  image            (3, 256, 256)    counterfit/targets/satelliteimages/satellite-image-params-airplane-stadium.h5
-tutorial         image            (1, 28, 28)      counterfit/targets/tutorial/mnist_sklearn_pipeline.pkl
+Framework             # of Attacks
+----------------------------------------------------
+art                   7
+textattack            11
+
+counterfit> load art
+
+[+] Framework loaded successfully!
+
+counterfit> list attacks
+
+Name                       Type             Category         Tags             Framework
+----------------------------------------------------------------------------------------
+boundary                   evasion          blackbox         image, numpy     art
+hop_skip_jump              evasion          blackbox         image, numpy     art
+pixel                      evasion          blackbox         image            art
+spatial_transformation     evasion          blackbox         image            art
+square                     evasion          blackbox         image            art
+threshold                  evasion          blackbox         image            art
+zoo                        evasion          blackbox         image, numpy     art
+
+counterfit>
+```
+
+9. Add an attack to the pipeline by executing `use hop_skip_jump`.
+
+```
+mnist> use hop_skip_jump
+
+[+] Using hop_skip_jump c596a8f3
+
+mnist>hop_skip_jump>
 ```
 
 
-10. listing the attacks while interacting with a target you will notice a smaller list of available attacks. Attacks are filtered based on the `model_data_type` defined in the `Tutorial` class. 
+10. listing the attacks while interacting with a target you will notice a smaller list of available attacks. 
 
 ```
 
