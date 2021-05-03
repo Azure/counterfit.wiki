@@ -34,7 +34,7 @@ tutorial         image            (1, 28, 28)      counterfit/targets/tutorial/m
 
 ```
 
-As mentioned earlier, frameworks can be heavy to load. Trying to `list attacks` before loading a framework will result in a warning. To list the available frameworks, execute `list frameworks`, then `load` a framework with `load art`. [Learn more about Frameworks](). 
+Some frameworks can be heavy to load. Executing `list attacks` before loading a framework will result in a warning.  To list the available frameworks, execute `list frameworks`, then `load` a framework with `load art`. [Learn more about Frameworks](). 
 
 ```
 counterfit> load art
@@ -61,7 +61,7 @@ zoo                        evasion          blackbox         image, numpy     ar
 counterfit>
 ```
 
-_Note: Microsoft Counterfit is designed for Blackbox testing. Most frameworks have Whitebox attacks available, but they are not included. The Counterfit scenario for including Whitebox attacks would be using them on a stolen model from a model extraction attack._
+_Note: Counterfit is designed for blackbox testing. Most frameworks have whitebox attacks available, but they are not included. The Counterfit scenario for including whitebox attacks would be using them on a stolen model from a model extraction attack._
 
 To interact with a target, execute `interact` with the target name as an argument. The terminal prompt will change to reflect the active target. Get information about the active target or attack by executing the `show info` command. 
 ```
