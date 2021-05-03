@@ -21,39 +21,71 @@ python counterfit.py
 2. Execute Counterfit as follows
 `docker run -it [counterfit_image] python counterfit.py`
 
-## Conda
-1. Install Anaconda Python.
-4. Create a virtual environment via conda.
-```
-$> conda create -n counterfit-venv python=3.7
-$> conda activate counterfit-venv
-$> (conda activate) git clone https://github.com/Azure/counterfit.git
-$> (counterfit-venv) pip install -r requirements.txt
-$> (counterfit-venv) python counterfit.py
-```
+## Anaconda Python Environment
+1. Install [Anaconda Python](https://www.anaconda.com/products/individual) and [git](https://git-scm.com/downloads).
+
+2. Clone the repository.
+   ```
+   git clone https://github.com/Azure/counterfit.git
+   ```
+
+3. Open an Aanconda shell and create a virtual environment and install dependencies.
+
+  ```
+  cd counterfit
+  conda create --yes -n counterfit python=3.7
+  conda activate counterfit
+  pip install -r requirements.txt
+  ```
+
+4. Launch Counterfit
+    ```
+    python counterfit.py
+    ```
+
 ## Python Virtual Environment
-1.Create a virtual environment.
-```
-$> Python -m venv counterfit-venv
-```
-2. Activate virtual environment. 
-```
-$> counterfit-venv\Scripts\activate.bat
-$> source counterfit-venv/bin/activate
-```
-3.Install requirements
-```
-$> (counterfit-venv) pip install -r requirements.txt
-```
+1.	Clone this repository.
+  ```
+  git clone https://github.com/Azure/counterfit.git
+  ```
+
+2. Create a virtual environment.
+  ```
+  python -m venv counterfit
+  ```
+3. Activate virtual environment
+  - On Windows:
+    ```
+    counterfit-venv\scripts\activate.bat
+    ```
+
+  - On Linux:
+    ```
+    source counterfit-venv/bin/activate
+    ```
+
+4. Install requirements
+  ```
+  pip install -r requirements.txt
+  ```
+5. Launch Counterfit
+  ```
+  python counterfit.py
+  ```
 
 ## Ubuntu and Windows
-1. Clone the repository and install the requirements.
-```
-$> git clone https://github.com/Azure/counterfit.git
-$> cd counterfit
-$> pip install -r requirements.txt
-$> python counterfit.py
-```
+## Ubuntu and Windows
+1. Clone the repository and install the requirements 
+  ```
+  git clone https://github.com/Azure/counterfit.git
+  cd counterfit
+  pip install -r requirements.txt
+  ```
+
+2. Launch Counterfit
+  ```
+  python counterfit\counterfit.py
+  ```
 
 ## Non-Azure Environments
 1. Use your container service of choice.
