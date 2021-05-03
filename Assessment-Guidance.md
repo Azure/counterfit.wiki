@@ -12,7 +12,7 @@ Before discussing attacks, it is helpful to define the attack surface. Machine l
 | Model Deployment | The trained model is embedded in a system for use in production. Machine learning is deployed in a wide variety of ways – inside autonomous vehicles, on a web API, in client-side applications. | Inference |
 | System Monitoring | Once the model has been deployed, the “system” is monitored. This includes aspects of the system that may not related to the ML model directly. | Inference | 
 
-An attacker’s workflow should assume Blackbox access to a model such that interactions with a model are restricted to submitting inputs and observing outputs. If additional information about the model has been provided through documentation or reversing that would assist in creating a more effective attack, it should be used. The attacks below match the “activity type” from the machine learning development lifecycle above. A matching activity type indicates that the attack is relevant to the development phase. 
+An attacker’s workflow should assume Blackbox access to a model such that interactions with a model are restricted to submitting inputs and observing outputs. Blackbox attacks are the easiest to perform and have the lowest residual impact on a target model. If additional information about the model has been provided through documentation or reversing that would assist in creating a more effective attack, it should be used. The attacks below match the “activity type” from the machine learning development lifecycle above. A matching activity type indicates that the attack is relevant to the development phase. 
 
 | Attack | Description | Activity Type | 
 | -- | -- | -- |
@@ -23,24 +23,27 @@ An attacker’s workflow should assume Blackbox access to a model such that inte
 | Model Poisoning | An adversary successfully alters inputs to the model at train time. | Train |
 | System Compromise | Traditional attacks against infrastructure components. | N/A | 
 
-## Functional Extraction
+### Functional Extraction
 With access to only inputs and outputs of a target model, it is possible to approximate the functionality of a target model. From an attack perspective it is not necessary to create a functional equivalent prior to attacking the online model, but it is preferable. The primary reason for this in most scenarios is inference traffic. 
 
 Depending on the model being targeted and any additional information gathered, an algorithmic attack could require thousands of queries to complete with no reasonable expectation of success. While creating a functional equivalent could also require thousands of queries, the queries “look” normal. The second reason to prefer creating an offline model is that most defenses are focused on detecting algorithmic attacks. Sending adversarial examples to the online model could increase detection rates and cut the attack short. 
 
 In both cases, logging mechanisms upstream from the model would be aware of the increased traffic, but it is better to look like a noisy client than a malicious one. A functionally equivalent model will provide an environment in which to test attacks without sending unnecessary traffic. 
 
-## Model Evasion
-The reason creating a functional equivalent model is the highest priority is because other than “stealing” the model which, a Model Evasion attack becomes possible and is cheap to do.  
+### Model Evasion
+This attack attempts to alter inputs such that the model gives an incorrect output.
 
-## Model Inversion
+### Model Inversion
 Here, the attacker recovers the features used to train the model. A successful attack would result in an attacker being able to launch a Membership inference attack. This attack could result in compromise of private data. 
 
-## Membership Inference
-This attack can recover training data using inference. 
+### Membership Inference
+This attack can recover training data using inference. This attack could result in compromise of private data.
 
-## Model Poisoning
-There are several ways a model could become poisoned. It could be tainted public data, All model inputs can be poisoned – this includes, data, code, weights, training schedules, hyper-parameters. Depending on the technique for poisoning a model, this attack requires the most access to a system, or…
+### Model Poisoning
+There are several ways a model could become poisoned. All model inputs can be poisoned – this includes, data, code, weights, training schedules, hyper-parameters. Depending on the technique for poisoning a model, this attack requires the most access to a system. Assessments should be done on copies of production systems, as removing poisoned data from a model is difficult.
 
-## System Compromise
-Not in scope for this document. 
+### System Compromise
+Not in scope for this document.
+
+## Assessments
+Counterfit outputs a number of metrics from a scan to help track improvements over time. As Counterfit continues to implement new attack types, assessments should include them in their assessments. A comprehensive assessment should include attacks from all classes above. Data poisoning should be treated with care, and attack data from other attack types should not be included in training datasets.
