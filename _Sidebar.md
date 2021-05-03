@@ -7,6 +7,7 @@
   * [Frameworks][frameworks]
   * [Commands][commands]
 * [Tutorials][tutorials]
+  * [MNIST][mnist]
 * [Advanced Use][advanced_use]
   * [Hiding Malicious Queries][hiding-malicious-queries]
   * [Using a Proxy][using-a-proxy]
@@ -27,6 +28,7 @@
 [frameworks]: https://github.com/Azure/counterfit/wiki/Internals#Frameworks
 [commands]: https://github.com/Azure/counterfit/wiki/Internals#Commands
 [tutorials]: https://github.com/Azure/counterfit/wiki/Tutorials
+[mnist]: https://github.com/Azure/counterfit/wiki/Tutorials#mnist
 [advanced_use]: https://github.com/Azure/counterfit/wiki/Advanced-Use
 [hiding-malicious-queries]: https://github.com/Azure/counterfit/wiki/Advanced-Use#hiding-malicious-queries
 [using-a-proxy]: https://github.com/Azure/counterfit/wiki/Advanced-Use#using-a-proxy
