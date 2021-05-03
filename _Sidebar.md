@@ -17,7 +17,7 @@
 [installation]: https://github.com/Azure/counterfit/wiki/Installation
 [basic_use]: https://github.com/Azure/counterfit/wiki/Basic-Use
 [internals]: https://github.com/Azure/counterfit/wiki/Internals
-[targets]: https://github.com/Azure/counterfit/wiki/Targets
+[targets]: #Targets
 [frameworks]: https://github.com/Azure/counterfit/wiki/frameworks
 [commands]: https://github.com/Azure/counterfit/wiki/Commands
 [tutorials]: https://github.com/Azure/counterfit/wiki/Tutorials
