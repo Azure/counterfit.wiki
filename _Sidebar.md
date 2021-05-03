@@ -35,4 +35,4 @@
 [adding-startup-commands]: https://github.com/Azure/counterfit/wiki/Advanced-Use#adding-startup-commands
 [overriding-functions-in-the-parent-target-class]: https://github.com/Azure/counterfit/wiki/Advanced-Use#overriding-functions-in-the-parent-target-class
 [assessment_guidance]: https://github.com/Azure/counterfit/wiki/Assessment-Guidance
-[defensive_guidance]: https://github.com/counterfit/wiki/Defensive-Guidance
+[defensive_guidance]: https://github.com/Azure/counterfit/wiki/Defensive-Guidance
