@@ -12,7 +12,6 @@
   * [Hiding Malicious Queries][hiding-malicious-queries]
   * [Using a Proxy][using-a-proxy]
   * [Sending and Collecting Outputs From Different Locations][sending-inputs-and-collecting-outputs-from-a-different-location]
-  * [Parsing and Rebuilding Images][parsing-and-rebuilding-images]
   * [Adding Startup Commans][adding-startup-commands]
   * [Overriding Functions In The Parent Target][overriding-functions-in-the-parent-target-class]
 * [Assessment Guidance][assessment_guidance]
@@ -33,7 +32,6 @@
 [hiding-malicious-queries]: https://github.com/Azure/counterfit/wiki/Advanced-Use#hiding-malicious-queries
 [using-a-proxy]: https://github.com/Azure/counterfit/wiki/Advanced-Use#using-a-proxy
 [sending-inputs-and-collecting-outputs-from-a-different-location]: https://github.com/Azure/counterfit/wiki/Advanced-Use#sending-inputs-and-collecting-outputs-from-a-different-location
-[parsing-and-rebuilding-images]: https://github.com/Azure/counterfit/wiki/Advanced-Use#parsing-and-rebuilding-images
 [adding-startup-commands]: https://github.com/Azure/counterfit/wiki/Advanced-Use#adding-startup-commands
 [overriding-functions-in-the-parent-target-class]: https://github.com/Azure/counterfit/wiki/Advanced-Use#overriding-functions-in-the-parent-target-class
 [assessment_guidance]: https://github.com/Azure/counterfit/wiki/Assessment-Guidance
