@@ -1,5 +1,6 @@
-Welcome to the counterfit wiki!
+Welcome to the Counterfit wiki! Counterfit is a command-line tool and generic automation layer for assessing the security of machine learning systems.
 
+# Counterfit
 * [Introduction][introduction]
 * [Installation][installation]
 * [Basic Use][basic_use]
