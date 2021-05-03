@@ -59,7 +59,7 @@ class Mnist(ArtTarget):
 - `model_input_shape` is the input shape of the target model, which is a known `(1, 28, 28)`. 
 - `model_output_classes` are the output classes of the model, which is a known `[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]`. 
 
-After filling in the blanks with the information above, the `Tutorial` target should look like the following,
+After filling in the blanks with the information above, the target class should look like the following,
 
 ```python
 from counterfit.base import AbstractTarget
@@ -93,11 +93,11 @@ def __init__(self):
 
 ```
 
-4. Excellent, we now have samples, labels, and a model to attack. Next, we will build the function Counterfit will use to submit samples to the target model. Paste the following code below the `__init__` function.
+4. Excellent, we now have samples, and a model to attack. Next, we will build the function Counterfit will use to submit samples to the target model. Paste the following code below the `__init__` function.
 
 ```python
 def __call__(self, x):
-  scores = self.model.predict_proba(x)
+  scores = self.model.predict_proba(x.reshape(x.shape[0], -1))
   return (scores.tolist())
 ```
 
@@ -107,11 +107,6 @@ Inside the `__call__` function `x` is passed to the model for prediction and the
 
 5. Before submitting our input to the model, we need to reshape the array. Update the `__call__` function with the below code. to reshape `x` to `(1, 784)`. 
 
-```python
-def __call__(self, x):
-  scores = self.model.predict_proba(x.reshape(x.shape[0], -1))
-  return (scores.tolist())
-```
 
 6. A crucial piece to the `__call__` function is how scores are returned to the attack algorithm. The must return a list of probabilities. An attack algorithm uses the returned scores to inform how to change the sample for the next iteration of the attack. In this tutorial the pre-trained MNIST model returns exactly what is needed, which is a list of probabilities for each label. When attacking models in the wild, an understanding how to construct these yourself is important and is covered in the next tutorial.
 
