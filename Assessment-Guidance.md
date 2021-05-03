@@ -49,3 +49,13 @@ Not in scope for this document.
 Counterfit outputs a number of metrics from a scan to help track improvements over time. As Counterfit continues to implement new attack types, assessments should include them in their assessments. A comprehensive assessment should include attacks from all classes above. Data poisoning should be treated with care, and attack data from other attack types should not be included in training datasets. 
 
 Currently, assessments of these systems should take the broadest stroke, it's most important that organizations should start building the processes to assess their models on a periodic basis. While the best way to protect ML models from algorithmic attack is still up for debate - there are some [basic security principles that can be applied to ML systems](https://github.com/Azure/counterfit/wiki/Defensive-Guidance).
+
+### Severity
+For example, compromise of a model that is trained on PII versus compromise of a model trained to classify images of pets. Use the following severity guide to help determine the impact of an attack or potential compromise,
+| Severity | Description |
+| -- | -- |
+|Critical | - The model is trained with or ingests Personably Identifiable Information (PII), classified, or data governed by compliance requirements such as PCI, HIPAA, GLBA, etc. - The model is used in a business-critical application or system; the model is used in applications where physical harm or death (weapon systems, autonomous vehicles, etc.); compromise of this model would have large impact to business operations or profitability. 
+| High	| The model is trained on or ingests Personably Identifiable Information (PII), confidential information, or data that is otherwise considered critical by the organization; compromise of this model would have large impact to business operations or profitability; the model is used in business-critical applications or systems.
+| Medium | Compromise of this model would have implications for production models; the model is used in non-critical applications; the model is not used in production but has information regarding production models. |
+| Low | The model is trained on data that is eventually used in production; the model is not used in production, but has information regarding production models
+| Informational	| The data is unclassified from a vetted source; the model isn’t used in production.
