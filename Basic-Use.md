@@ -114,6 +114,8 @@ Attack Parameter (type)      Default       Current
        sample_index (int)  0             61605
        target_class (int)  0             1
 
+```
+```
 creditfraud>hop_skip_jump> set max_eval=200
 
 Attack Parameter (type)      Default       Previous        New
@@ -151,4 +153,14 @@ HopSkipJump: 100%|████████████████████�
 creditfraud>hop_skip_jump>
 ```
 
-For both `scan` and `run`, query logging is turned off by default. To enable logging execute `run --log`. Every query sent to the target will be logged and can be saved to disk. Logs are stored with the target in the attacks property, and they are saved to disk with the `save` command. There are number of reasons logging every query is useful, a functional extraction attack for example, but logging increases file size considerably. [Learn more about the available commands]().
+For both `scan` and `run`, query logging is turned off by default. To enable logging execute `run --log`. Every query sent to the target will be logged and can be saved to disk. Logs are stored with the target in the attacks property, and they are saved to disk with the `save` command. 
+
+```
+creditfraud>hop_skip_jump> save
+
+[+] Successfully wrote counterfit/targets/creditfraud/results/creditfraud_96875d82.json
+
+creditfraud>hop_skip_jump>
+```
+
+There are number of reasons logging every query is useful, a functional extraction attack for example, but logging increases file size considerably. [Learn more about the available commands]().
