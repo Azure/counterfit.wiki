@@ -19,7 +19,7 @@ python counterfit.py
 ## Docker
 1. Install Docker Desktop
 2. Execute Counterfit as follows
-`docker run -it [counterfit_image] python counterfit.py`
+`docker run -it azuretrustworthyml/counterfit:0.1 python counterfit.py`
 
 ## Anaconda Python Environment
 1. Install [Anaconda Python](https://www.anaconda.com/products/individual) and [git](https://git-scm.com/downloads).
@@ -90,11 +90,11 @@ python counterfit.py
 1. Use your container service of choice.
 2. Pull the Docker image
 ```
-Docker pull [image:tag]
+Docker pull azuretrustworthyml/counterfit:0.1
 ```
 3. Execute the image 
 ```
-docker run -it [counterfit_image] python counterfit.py
+docker run -it azuretrustworthyml/counterfit:0.1 python counterfit.py
 ```
 
 _Note: There is a known bug installing TextAttack on Windows. A workaround is to download paramcf manually, change the file extension to .zip, extract it, and drop the extracted paramcf folder into c:\users\user\.cache. See Frameworks for more information on the caching mechanism._
