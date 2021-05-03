@@ -46,4 +46,6 @@ There are several ways a model could become poisoned. All model inputs can be po
 Not in scope for this document.
 
 ## Assessments
-Counterfit outputs a number of metrics from a scan to help track improvements over time. As Counterfit continues to implement new attack types, assessments should include them in their assessments. A comprehensive assessment should include attacks from all classes above. Data poisoning should be treated with care, and attack data from other attack types should not be included in training datasets.
+Counterfit outputs a number of metrics from a scan to help track improvements over time. As Counterfit continues to implement new attack types, assessments should include them in their assessments. A comprehensive assessment should include attacks from all classes above. Data poisoning should be treated with care, and attack data from other attack types should not be included in training datasets. 
+
+Assessments of these systems should take the broadest stroke, organizations should start building the processes to assess their models on a periodic basis. While the best way to protect ML models from algorithmic attacks is still somewhat up for debate - there are some [basic security principles that can be applied to ML systems](https://github.com/Azure/counterfit/wiki/Defensive-Guidance).
