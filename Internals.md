@@ -116,7 +116,11 @@ class CatClassifier(ArtTarget):
 Counterfit uses existing adversarial ML frameworks for attack algorithms. Some of them are heavy to load and on start, makes for a slow experience. Instead, Counterfit loads a framework when requested with the load command. Each framework has its own baseclass that handles the information coming from a target class. You will notice not all attacks are in each framework – some are missing because they are Whitebox; others are missing due to incompatibility with Counterfit.
 
 ## TextAttack
-Text Attack is one of the frameworks available to use in Counterfit and It focuses on adversarial attacks against language models. Text attack requires that self.X be a list of samples 
+Counterfit includes a number of black-box attacks against text models from the TextAttack  framework. These attacks are parameterless, so that the user need only set a target_sample when running an attack.
+
+TextAttack requires that self.X be a list of sentences to be used as input to a model.
+
+When implementing a target for Textattack, please note that TextAttack currently expects that model_output_classes to be a list of ordered integers beginning at 0 (e.g., [0, 1, 2]) rather than a list of labels (e.g., ['cat', 'dog', 'horse']). This is because it uses the class label as an index.
 
 ## Adversarial Robustness Toolkit 
 TODO
