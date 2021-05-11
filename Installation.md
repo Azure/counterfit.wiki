@@ -8,18 +8,28 @@ To run Counterfit from your browser
 
 2. In the configuration blade, specify your subscription and resource group.
 3. In your [Azure Shell](https://shell.azure.com), type the following, replacing `RESOURCE_GROUP` with the name of the resource group selected in the previous step.
-```
-az container exec --resource-group RESOURCE_GROUP –name counterfit –exec-command '/bin/bash'
-```
+   ```
+   az container exec --resource-group RESOURCE_GROUP –name counterfit –exec-command '/bin/bash'
+   ```
 4. Within the container, launch Counterfit.
-```
-python counterfit.py
-```
+   ```
+   python counterfit.py
+   ```
 
-## Docker
+## Docker -- Terminal Only
 1. Install Docker Desktop
 2. Execute Counterfit as follows
-`docker run -it azuretrustworthyml/counterfit:0.1 python counterfit.py`
+   ```
+   docker run -it azuretrustworthyml/counterfit:latest python counterfit.py
+   ```
+
+## Docker -- JupyterLab
+1. Install Docker Desktop
+2. Pull and execute Counterfit-Jupyterlab as follows
+   ```
+   docker pull azuretrustworthyml/counterfit-jupyterlab:latest
+   docker run -p8888:8888 azuretrustworthyml/counterfit-jupyterlab:latest
+   ```
 
 ## Anaconda Python Environment
 1. Install [Anaconda Python](https://www.anaconda.com/products/individual) and [git](https://git-scm.com/downloads).
