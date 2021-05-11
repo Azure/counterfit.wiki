@@ -30,6 +30,7 @@ To run Counterfit from your browser
    docker pull azuretrustworthyml/counterfit-jupyterlab:latest
    docker run -p8888:8888 azuretrustworthyml/counterfit-jupyterlab:latest
    ```
+3. Navigate your browser to the URL specified that includes a token, e.g., `http://127.0.0.1:8888/lab?token=<token>`
 
 ## Anaconda Python Environment
 1. Install [Anaconda Python](https://www.anaconda.com/products/individual) and [git](https://git-scm.com/downloads).
