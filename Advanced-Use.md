@@ -123,6 +123,8 @@ def __init__(self):
 
 def train_model(self):
   ...
+  model.fit()
+  ...
   return model
 
 def __call__(self, x):
