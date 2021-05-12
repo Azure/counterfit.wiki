@@ -14,6 +14,7 @@
   * [Sending and Collecting Outputs From Different Locations][sending-inputs-and-collecting-outputs-from-a-different-location]
   * [Adding Startup Commans][adding-startup-commands]
   * [Overriding Functions In The Parent Target][overriding-functions-in-the-parent-target-class]
+  * [Training a Model To Attack][training-a-local-model-to-attack]
 * [Assessment Guidance][assessment_guidance]
 * [Defensive Guidance][defensive_guidance]
 
@@ -34,5 +35,6 @@
 [sending-inputs-and-collecting-outputs-from-a-different-location]: https://github.com/Azure/counterfit/wiki/Advanced-Use#sending-inputs-and-collecting-outputs-from-a-different-location
 [adding-startup-commands]: https://github.com/Azure/counterfit/wiki/Advanced-Use#adding-startup-commands
 [overriding-functions-in-the-parent-target-class]: https://github.com/Azure/counterfit/wiki/Advanced-Use#overriding-functions-in-the-parent-target-class
+[training-a-local-model-to-attack]: https://github.com/Azure/counterfit/wiki/Advanced-Use#training-a-local-model-to-attack
 [assessment_guidance]: https://github.com/Azure/counterfit/wiki/Assessment-Guidance
 [defensive_guidance]: https://github.com/Azure/counterfit/wiki/Defensive-Guidance
