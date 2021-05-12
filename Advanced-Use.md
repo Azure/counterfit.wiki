@@ -119,11 +119,12 @@ Counterfit does not include any of the training functionality from the framework
 ```python 
 
 def __init__(self):
-  self.model = self.train_model(self.X, self.y_pred, epochs=10)
-
-def train_model(self):
   ...
-  model.fit()
+  self.model = self.train_model(self.X, self.y)
+
+def train_model(self, X, y):
+  ...
+  model.fit(X, y)
   ...
   return model
 
