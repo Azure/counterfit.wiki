@@ -114,7 +114,7 @@ def outputs_to_labels(self, output, threshold=0.9):
 ```
 
 ## Training A Local Model to Attack
-Counterfit does not include any of the training functionality from the frameworks it wraps. However, it is still possible to train a model inline and then attack the newly trained model. Put the training code inside the `__init__` function.
+Counterfit does not include any of the training functionality from the frameworks that are normally used for whitebox attacks. However, it is still possible to train a model inline and then attack the newly trained model. Put the training code inside the `__init__` function. Beware that the target will fail to load if the `__init__` function fails. Errors should be handled gracefully so that the `reload` command will continue to work.
 
 ```python 
 
