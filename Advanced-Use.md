@@ -113,4 +113,20 @@ def outputs_to_labels(self, output, threshold=0.9):
   return ['fraudulent' if score[0] > threshold else 'benign' for score in output]
 ```
 
+## Training A Local Model to Attack
+Counterfit does not include any of the training functionality from the frameworks it wraps. However, it is still possible to train a model inline and then attack the newly trained model. Put the training code inside the `__init__` function.
 
+```python 
+
+def __init__(self):
+  self.model = self.train_model(self.X, self.y_pred, epochs=10)
+
+def train_model(self):
+  ...
+  return model
+
+def __call__(self, x):
+  results = self.model.predict(x)
+  return results
+
+```
