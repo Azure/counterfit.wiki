@@ -17,7 +17,7 @@
   * [Training a Local Model To Attack][training-a-local-model-to-attack]
 * [Assessment Guidance][assessment_guidance]
 * [Defensive Guidance][defensive_guidance]
-
+  * [Pay attention to traditional software threats to AI systems][software_threats]
 
 
 [introduction]: https://github.com/Azure/counterfit/wiki/Home
@@ -38,3 +38,4 @@
 [training-a-local-model-to-attack]: https://github.com/Azure/counterfit/wiki/Advanced-Use#training-a-local-model-to-attack
 [assessment_guidance]: https://github.com/Azure/counterfit/wiki/Assessment-Guidance
 [defensive_guidance]: https://github.com/Azure/counterfit/wiki/Defensive-Guidance
+[software_threats]: https://github.com/Azure/counterfit/wiki/Pay-attention-to-traditional-software-threats-to-AI-systems
