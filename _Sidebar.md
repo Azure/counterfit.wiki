@@ -38,4 +38,4 @@
 [training-a-local-model-to-attack]: https://github.com/Azure/counterfit/wiki/Advanced-Use#training-a-local-model-to-attack
 [assessment_guidance]: https://github.com/Azure/counterfit/wiki/Assessment-Guidance
 [defensive_guidance]: https://github.com/Azure/counterfit/wiki/Defensive-Guidance
-[software_threats]: Abusing ML model file formats to create malware on AI systems: A proof of concept
+[software_threats]: https://github.com/Azure/counterfit/wiki/Abusing-ML-model-file-formats-to-create-malware-on-AI-systems:-A-proof-of-concept
