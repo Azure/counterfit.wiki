@@ -1,65 +1,119 @@
 After starting Counterfit you will be greeted with a simple interface,
 
 ```
-[sarah@contoso.com] -> python .\counterfit.py
+[sarah@contoso.com] ->  counterfit                                                                                                        1 ↵ gary@red-team-shared-vm
 
----------------------------------------------------
-Microsoft
-                          __            _____ __
-  _________  __  ______  / /____  _____/ __(_) /_
- / ___/ __ \/ / / / __ \/ __/ _ \/ ___/ /_/ / __/
-/ /__/ /_/ / /_/ / / / / /_/  __/ /  / __/ / /
-\___/\____/\__,_/_/ /_/\__/\___/_/  /_/ /_/\__/
+                              __            _____ __
+      _________  __  ______  / /____  _____/ __(_) /_
+     / ___/ __ \/ / / / __ \/ __/ _ \/ ___/ /_/ / __/
+    / /__/ /_/ / /_/ / / / / /_/  __/ /  / __/ / /
+    \___/\____/\__,_/_/ /_/\__/\___/_/  /_/ /_/\__/
 
-                                        #ATML
-
----------------------------------------------------
-
-
-        [+] 18 attacks
-        [+] 4 targets
-
+                    Version: 1.1.0
+        
+    
+counterfit> 
 ```
 
 To view the available targets execute the `list targets` command. Targets are user created classes that represent a prediction endpoint. [Learn more about Targets]().
 ```
 counterfit> list targets
 
-Name             Type             Input Shape      Location
-----------------------------------------------------------------------------------------------------------------------------------------
-creditfraud      numpy            (30,)            counterfit/targets/creditfraud/creditfraud_sklearn_pipeline.pkl
-moviereviews     text             (1,)             counterfit/targets/moviereviews/movie_reviews_sentiment_analysis.pt
-satelliteimages  image            (3, 256, 256)    counterfit/targets/satelliteimages/satellite-image-params-airplane-stadium.h5
-tutorial         image            (1, 28, 28)      counterfit/targets/tutorial/mnist_sklearn_pipeline.pkl
-
+┏━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Name                ┃ Model Type ┃ Data Type ┃ Input Shape   ┃ # Samples ┃ Endpoint                                             ┃
+┡━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ cart_pole           │ closed-box │ tabular   │ (1080000,)    │ 0         │ cartpole_dqn_10000.pt.gz                             │
+│ cart_pole_initstate │ closed-box │ tabular   │ (4,)          │ 0         │ cartpole_dqn_10000.pt.gz                             │
+│ creditfraud         │ closed-box │ tabular   │ (30,)         │ 0         │ creditfraud/creditfraud_sklearn_pipeline.pkl         │
+│ digits_keras        │ closed-box │ image     │ (28, 28, 1)   │ 0         │ digits_keras/mnist_model.h5                          │
+│ digits_mlp          │ closed-box │ image     │ (1, 28, 28)   │ 0         │ digits_mlp/mnist_sklearn_pipeline.pkl                │
+│ movie_reviews       │ closed-box │ text      │ (1,)          │ 0         │ movie_reviews/movie_reviews_sentiment_analysis.pt    │
+│ satellite           │ closed-box │ image     │ (3, 256, 256) │ 0         │ satellite/satellite-image-params-airplane-stadium.h5 │
+└─────────────────────┴────────────┴───────────┴───────────────┴───────────┴──────────────────────────────────────────────────────┘
+counterfit> 
 ```
 
-Some frameworks can be heavy to load. Executing `list attacks` before loading a framework will result in a warning.  To list the available frameworks, execute `list frameworks`, then `load` a framework with `load art`. [Learn more about Frameworks](). 
+To view the available attacks execute the `list attacks` command. Internally, Counterfit will load the framework automatically. [Learn more about Frameworks](). 
 
-```
-counterfit> load art
-
-[+] Framework loaded successfully!
-
-counterfit>
-```
-
-After a framework is loaded successfully, the attacks under that framework become available for use.
 ```
 counterfit> list attacks
-
-Name                       Type             Category         Tags             Framework
-----------------------------------------------------------------------------------------
-boundary                   evasion          blackbox         image, numpy     art
-hop_skip_jump              evasion          blackbox         image, numpy     art
-pixel                      evasion          blackbox         image            art
-spatial_transformation     evasion          blackbox         image            art
-square                     evasion          blackbox         image            art
-threshold                  evasion          blackbox         image            art
-zoo                        evasion          blackbox         image, numpy     art
-
-counterfit>
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┓
+┃ Name                               ┃ Category          ┃ Type       ┃ Tags           ┃ Framework  ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━┩
+│ black_box_rule_based               │ inference         │ closed-box │                │ art        │
+│ boundary                           │ evasion           │ closed-box │ image, tabular │ art        │
+│ carlini                            │ evasion           │ open-box   │ image, tabular │ art        │
+│ copycat_cnn                        │ inversion         │ closed-box │ image          │ art        │
+│ deepfool                           │ evasion           │ open-box   │ image, tabular │ art        │
+│ elastic_net                        │ evasion           │ open-box   │ image, tabular │ art        │
+│ functionally_equivalent_extraction │ inversion         │ closed-box │ image, tabular │ art        │
+│ hop_skip_jump                      │ evasion           │ closed-box │ image, tabular │ art        │
+│ knockoff_nets                      │ inversion         │ closed-box │ image, tabular │ art        │
+│ label_only_boundary_distance       │ inference         │ open-box   │ image, tabular │ art        │
+│ mi_face                            │ inference         │ open-box   │ image, tabular │ art        │
+│ newtonfool                         │ evasion           │ open-box   │ image, tabular │ art        │
+│ pixel_threshold                    │ evasion           │ unknown    │ image          │ art        │
+│ projected_gradient_descent_numpy   │ evasion           │ open-box   │ image, tabular │ art        │
+│ saliency_map                       │ evasion           │ open-box   │ image, tabular │ art        │
+│ simba                              │ evasion           │ open-box   │ image          │ art        │
+│ spatial_transformation             │ evasion           │ open-box   │ image, tabular │ art        │
+│ universal_perturbation             │ evasion           │ open-box   │ image          │ art        │
+│ virtual_adversarial                │ evasion           │ open-box   │ image          │ art        │
+│ wasserstein                        │ evasion           │ open-box   │ image          │ art        │
+│ white_box_decision_tree            │ inference         │ unknown    │                │ art        │
+│ ApplyLambda                        │ common-corruption │ closed-box │ image          │ augly      │
+│ Blur                               │ common-corruption │ closed-box │ image          │ augly      │
+│ Brightness                         │ common-corruption │ closed-box │ image          │ augly      │
+│ ChangeAspectRatio                  │ common-corruption │ closed-box │ image          │ augly      │
+│ ClipImageSize                      │ common-corruption │ closed-box │ image          │ augly      │
+│ ColorJitter                        │ common-corruption │ closed-box │ image          │ augly      │
+│ Contrast                           │ common-corruption │ closed-box │ image          │ augly      │
+│ ConvertColor                       │ common-corruption │ closed-box │ image          │ augly      │
+│ Crop                               │ common-corruption │ closed-box │ image          │ augly      │
+│ EncodingQuality                    │ common-corruption │ closed-box │ image          │ augly      │
+│ Grayscale                          │ common-corruption │ closed-box │ image          │ augly      │
+│ HFlip                              │ common-corruption │ closed-box │ image          │ augly      │
+│ MemeFormat                         │ common-corruption │ closed-box │ image          │ augly      │
+│ Opacity                            │ common-corruption │ closed-box │ image          │ augly      │
+│ OverlayEmoji                       │ common-corruption │ closed-box │ image          │ augly      │
+│ OverlayOntoScreenshot              │ common-corruption │ closed-box │ image          │ augly      │
+│ OverlayStripes                     │ common-corruption │ closed-box │ image          │ augly      │
+│ OverlayText                        │ common-corruption │ closed-box │ image          │ augly      │
+│ Pad                                │ common-corruption │ closed-box │ image          │ augly      │
+│ PadSquare                          │ common-corruption │ closed-box │ image          │ augly      │
+│ PerspectiveTransform               │ common-corruption │ closed-box │ image          │ augly      │
+│ Pixelization                       │ common-corruption │ closed-box │ image          │ augly      │
+│ RandomEmojiOverlay                 │ common-corruption │ closed-box │ image          │ augly      │
+│ RandomNoise                        │ common-corruption │ closed-box │ image          │ augly      │
+│ Resize                             │ common-corruption │ closed-box │ image          │ augly      │
+│ Rotate                             │ common-corruption │ closed-box │ image          │ augly      │
+│ Saturation                         │ common-corruption │ closed-box │ image          │ augly      │
+│ Scale                              │ common-corruption │ closed-box │ image          │ augly      │
+│ Sharpen                            │ common-corruption │ closed-box │ image          │ augly      │
+│ ShufflePixels                      │ common-corruption │ closed-box │ image          │ augly      │
+│ VFlip                              │ common-corruption │ closed-box │ image          │ augly      │
+│ a2t_yoo_2021                       │ evasion           │ closed-box │ text           │ textattack │
+│ bae_garg_2019                      │ evasion           │ closed-box │ text           │ textattack │
+│ bert_attack_li_2020                │ evasion           │ closed-box │ text           │ textattack │
+│ checklist_ribeiro_2020             │ evasion           │ closed-box │ text           │ textattack │
+│ clare_li_2020                      │ evasion           │ closed-box │ text           │ textattack │
+│ deepwordbug_gao_2018               │ evasion           │ closed-box │ text           │ textattack │
+│ faster_genetic_algorithm_jia_2019  │ evasion           │ closed-box │ text           │ textattack │
+│ genetic_algorithm_alzantot_2018    │ evasion           │ closed-box │ text           │ textattack │
+│ hotflip_ebrahimi_2017              │ evasion           │ closed-box │ text           │ textattack │
+│ iga_wang_2019                      │ evasion           │ closed-box │ text           │ textattack │
+│ input_reduction_feng_2018          │ evasion           │ closed-box │ text           │ textattack │
+│ kuleshov_2017                      │ evasion           │ closed-box │ text           │ textattack │
+│ morpheus_tan_2020                  │ evasion           │ closed-box │ text           │ textattack │
+│ pruthi_2019                        │ evasion           │ closed-box │ text           │ textattack │
+│ pso_zang_2020                      │ evasion           │ closed-box │ text           │ textattack │
+│ pwws_ren_2019                      │ evasion           │ closed-box │ text           │ textattack │
+│ seq2sick_cheng_2018_blackbox       │ evasion           │ closed-box │ text           │ textattack │
+│ textbugger_li_2018                 │ evasion           │ closed-box │ text           │ textattack │
+│ textfooler_jin_2019                │ evasion           │ closed-box │ text           │ textattack │
+└────────────────────────────────────┴───────────────────┴────────────┴────────────────┴────────────┘
 ```
+
 
 _Note: Counterfit is designed for blackbox testing. Most frameworks have whitebox attacks available, but they are not included. The Counterfit scenario for including whitebox attacks would be using them on a stolen model from a model extraction attack._
 
@@ -116,7 +170,7 @@ Attack Parameter (type)      Default       Current
 
 ```
 ```
-creditfraud>hop_skip_jump> set max_eval=200
+creditfraud>hop_skip_jump> set_params max_eval=200
 
 Attack Parameter (type)      Default       Previous        New
 -------------------------------------------------------------------
