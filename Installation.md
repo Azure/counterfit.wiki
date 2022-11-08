@@ -13,7 +13,7 @@ To run Counterfit from your browser
    ```
 4. Within the container, launch Counterfit.
    ```
-   python counterfit.py
+   python counterfit
    ```
 
 ## Docker -- Terminal Only
@@ -42,70 +42,53 @@ To run Counterfit from your browser
 
 3. Open an Anaconda shell and create a virtual environment and install dependencies.
 
-  ```
-  cd counterfit
-  conda create --yes -n counterfit python=3.7
-  conda activate counterfit
-  pip install -r requirements.txt
-  ```
+   ```
+   conda update -c conda-forge --all -y
+   conda create --yes -n counterfit python=3.8.0
+   conda activate counterfit
+   git clone -b main https://github.com/Azure/counterfit.git
+   cd counterfit
+   pip install .[dev]
+   ```
 
 4. Launch Counterfit
     ```
-    python counterfit.py
+    counterfit
     ```
 
 ## Python Virtual Environment
-1. Clone this repository.
-  ```
-  git clone https://github.com/Azure/counterfit.git
-  ```
 
-2. Create a virtual environment.
-  ```
-  python -m venv counterfit
-  ```
-3. Activate virtual environment
-  - On Windows:
-    ```
-    counterfit-venv\scripts\activate.bat
-    ```
+1. Clone the repository.
+   ```
+    git clone https://github.com/Azure/counterfit.git
+    cd counterfit
+   ```
 
-  - On Linux:
-    ```
+2. Create a virtual environment and install dependencies.
+
+   ```
+    python3 -m venv counterfit-venv
+    # Activate virtual environment (Linux)
     source counterfit-venv/bin/activate
+    # Activate virtual environment (Windows)
+    counterfit-venv\scripts\activate.bat
+    pip install .[dev]
     ```
 
-4. Install requirements
-  ```
-  pip install -r requirements.txt
-  ```
-5. Launch Counterfit
-  ```
-  python counterfit.py
-  ```
-
-## Ubuntu and Windows
-1. Clone the repository and install the requirements 
-  ```
-  git clone https://github.com/Azure/counterfit.git
-  cd counterfit
-  pip install -r requirements.txt
-  ```
-
-2. Launch Counterfit
-  ```
-  python counterfit\counterfit.py
-  ```
+3. Launch Counterfit CLI
+   ```bash
+   counterfit
+   ```
 
 ## Non-Azure Environments
 1. Use your container service of choice.
 2. Pull the Docker image
 ```
-Docker pull azuretrustworthyml/counterfit:0.1
+Docker pull azuretrustworthyml/counterfit:1.1
 ```
 3. Execute the image 
 ```
-docker run -it azuretrustworthyml/counterfit:0.1 python counterfit.py
+docker run -it azuretrustworthyml/counterfit:1.1 counterfit
 ```
 
 _Note: There is a known bug installing TextAttack on Windows. A workaround is to download paramcf manually, change the file extension to .zip, extract it, and drop the extracted paramcf folder into c:\users\user\.cache. See Frameworks for more information on the caching mechanism._
