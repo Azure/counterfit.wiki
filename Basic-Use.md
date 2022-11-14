@@ -117,104 +117,118 @@ counterfit> list attacks
 
 _Note: Counterfit is designed for blackbox testing. Most frameworks have whitebox attacks available, but they are not included. The Counterfit scenario for including whitebox attacks would be using them on a stolen model from a model extraction attack._
 
-To interact with a target, execute `interact` with the target name as an argument. The terminal prompt will change to reflect the active target. Get information about the active target or attack by executing the `show info` command. 
+To interact with a target, execute `set_target` with the target name as an argument. The terminal prompt will change to reflect the active target. Get information about the active target or attack by executing the `show info` command. 
+
 ```
-counterfit> interact creditfraud
+counterfit> set_target creditfraud
 creditfraud>
 ```
 
 From an active target there are two ways to run an attack. Either by executing the `scan` command, or by using the `run` command. There are some key differences to be aware of, scan is for automation; it has various arguments that control how many iterations of which attacks to execute against a target. scan by default uses random samples and random parameters. The scan function is useful for baselining and testing a target model. After completing all attacks, a scan summary will be printed. For example, when interacting with a target execute the following command `scan --iterations 10 --attack hop_skip_jump`
 
 ```
-creditfraud> scan --iterations 10 --attack hop_skip_jump
+creditfraud> creditfraud> scan --num_iters 10 --attack hop_skip_jump 
+[+] success:  Scanning Target: creditfraud (76d996d1)
+HopSkipJump: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████| 1/1 [00:00<00:00,  1.73it/s]
+[+] success:  Attack completed a54d393a
 
-[+] Running these attacks 10x each:
-        hop_skip_jump
-
-
-[+] Using hop_skip_jump f79c2436
-
-HopSkipJump: 100%|█████████████████████████████████████████████████████████████████████████████████████████| 1/1 [00:00<00:00,  9.15it/s]
-
-...
-
- ===============
- SCAN SUMMARY
+ =============== 
+ <SCAN SUMMARY> 
  ===============
 
 
-                                            Time[sec]        Queries             Best Score
-Attack Name      Total Runs  Successes (%)  (min/avg/max)    (min/avg/max)       (attack_id)                Best Parameters
----------------------------------------------------------------------------------------------------------------------------
-  hop_skip_jump          10       0 (0.0%)    0.0/ 0.1/ 0.1      21/  138/  187              N/A                        N/A
+┏━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃          ┃          ┃          ┃ Best     ┃                                                                                                                ┃
+┃ Attack   ┃ Total    ┃ Success… ┃ Score    ┃                                                                                                                ┃
+┃ Name     ┃ Runs     ┃ (%)      ┃ (attack… ┃ Best Parameters                                                                                                ┃
+┡━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ art.att… │ 1        │ 1        │ N/A      │ null                                                                                                           │
+│          │          │ (100.0%) │          │                                                                                                                │
+└──────────┴──────────┴──────────┴──────────┴────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+[+] Time (min/avg/max)  0.6/ 0.6/ 0.6 
+
+[+] Queries (min/avg/max) 24552/24552/24552 
+
+creditfraud> 
 
 ```
 
 `run` on the other hand requires that you add an attack via use. After successfully executing the use command, the terminal prompt will change to reflect the active attack. With run you get control over each parameter and can set them individually. 
 
-To view the possible parameters to change, execute the `show options`. To change one or more parameters, execute the `set` command with the parameter you want to change as the argument followed by the value. For example, `set max_eval=200`. The terminal will print the updated parameters, including the default parameters. During manual testing it can be helpful to know where a particular value started.
+To view the possible parameters to change, execute the `show options`. To change one or more parameters, execute the `set_params` command with the parameter you want to change as the argument followed by the value. For example, `set max_eval=200`. The terminal will print the updated parameters, including the default parameters. During manual testing it can be helpful to know where a particular value started.
 
 ```
-creditfraud>hop_skip_jump> show options
-
-Attack Parameter (type)      Default       Current
------------------------------------------------------
-          targeted (bool)  False         True
-               norm (int)  2             inf
-           max_iter (int)  50            65
-           max_eval (int)  10000         9932
-          init_eval (int)  100           179
-          init_size (int)  100           165
-       sample_index (int)  0             61605
-       target_class (int)  0             1
+creditfraud> set_attack hop_skip_jump 
+[+] success:  Using 11d5bc52
+creditfraud>HopSkipJump:11d5bc52> show options
+┏━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Attack Options (type) ┃ Default    ┃ Current    ┃ Docs                                                                     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ Algo Parameters       │            │            │                                                                          │
+│ --------------------  │ --         │ --         │ --                                                                       │
+│ batch_size (int)      │ 64         │ 64         │ The size of the batch used by the estimator during inference.            │
+│ clip_values (list)    │ [0.0, 1.0] │ [0.0, 1.0] │ Refer to attack file.                                                    │
+│ curr_iter (int)       │ 0          │ 0          │ Refer to attack file.                                                    │
+│ init_eval (int)       │ 100        │ 100        │ Initial number of evaluations for estimating gradient.                   │
+│ init_size (int)       │ 100        │ 100        │ Maximum number of trials for initial generation of adversarial examples. │
+│ max_eval (int)        │ 1000       │ 1000       │ Maximum number of evaluations for estimating gradient.                   │
+│ max_iter (int)        │ 50         │ 50         │ Maximum number of iterations.                                            │
+│ norm (int)            │ 2          │ 2          │ Order of the norm. Possible values: "inf", np.inf or 2.                  │
+│ targeted (bool)       │ False      │ False      │ Should the attack target one specific class.                             │
+│ verbose (bool)        │ True       │ True       │ Show progress bars.                                                      │
+│ target_labels (int)   │ 0          │ 0          │ target labels for a targeted attack                                      │
+│                       │            │            │                                                                          │
+│ CFAttack Options      │            │            │                                                                          │
+│ --------------------  │ --         │ --         │ --                                                                       │
+│ sample_index (int)    │ 0          │ 0          │ Sample index to attack                                                   │
+│ optimize (bool)       │ False      │ False      │ Use Optuna to optimize attack parameters                                 │
+│ logger (str)          │ basic      │ basic      │ Logger to log queries with                                               │
+└───────────────────────┴────────────┴────────────┴──────────────────────────────────────────────────────────────────────────┘
 
 ```
+
+
 ```
-creditfraud>hop_skip_jump> set_params max_eval=200
-
-Attack Parameter (type)      Default       Previous        New
--------------------------------------------------------------------
-          init_eval (int)  100           179
-          init_size (int)  100           165
-           max_eval (int)  10000         9932          200
-           max_iter (int)  50            65
-               norm (int)  2             inf
-          targeted (bool)  False         True
-       sample_index (int)  61605         61605
-       target_class (int)  1             1
-
-creditfraud>hop_skip_jump>
+creditfraud>HopSkipJump:11d5bc52> set_params --max_eval=200
+┏━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Parameter (type)     ┃ Default    ┃ Current    ┃ New                                                                      ┃
+┡━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ Algo Parameters      │            │            │                                                                          │
+│ -------------------- │ --         │ --         │ --                                                                       │
+│ batch_size (int)     │ 64         │ 64         │ The size of the batch used by the estimator during inference.            │
+│ clip_values (list)   │ [0.0, 1.0] │ (0.0, 1.0) │ Refer to attack file.                                                    │
+│ curr_iter (int)      │ 0          │ 0          │ Refer to attack file.                                                    │
+│ init_eval (int)      │ 100        │ 100        │ Initial number of evaluations for estimating gradient.                   │
+│ init_size (int)      │ 100        │ 100        │ Maximum number of trials for initial generation of adversarial examples. │
+│ max_eval (int)       │ 1000       │ 200        │ Maximum number of evaluations for estimating gradient.                   │
+│ max_iter (int)       │ 50         │ 50         │ Maximum number of iterations.                                            │
+│ norm (int)           │ 2          │ 2          │ Order of the norm. Possible values: "inf", np.inf or 2.                  │
+│ targeted (bool)      │ False      │ False      │ Should the attack target one specific class.                             │
+│ verbose (bool)       │ True       │ True       │ Show progress bars.                                                      │
+│ target_labels (int)  │ 0          │ 0          │ target labels for a targeted attack                                      │
+│                      │            │            │                                                                          │
+│ CFAttack Options     │            │            │                                                                          │
+│ -------------------- │ --         │ --         │ --                                                                       │
+│ sample_index (int)   │ 0          │ 0          │ Sample index to attack                                                   │
+│ optimize (bool)      │ False      │ False      │ Use Optuna to optimize attack parameters                                 │
+│ logger (str)         │ basic      │ basic      │ Logger to log queries with                                               │
+└──────────────────────┴────────────┴────────────┴──────────────────────────────────────────────────────────────────────────┘
+creditfraud>HopSkipJump:11d5bc52> 
 ```
 
 After setting parameters, execute the run command to start the attack. An attack summary is printed on completion.
 
 ```
-creditfraud>hop_skip_jump> run
-
-[+] Running hop_skip_jump on creditfraud
-
-HopSkipJump: 100%|█████████████████████████████████████████████████████████████████████████████████████████| 1/1 [00:00<00:00, 10.12it/s]
-
-[+] 0/1 succeeded
-
-
-     Sample Index      Label (conf)     Attack Label (conf)  % Eucl. dist.  Elapsed Time [sec]    Queries (rate)    Attack Input
----------------------------------------------------------------------------------------------------------------------------------
-1.           61605     benign (1.0000)      benign (1.0000)       0.00000%                 0.1        168 (1634.2   [...]
-                                                                                                        query/sec)  
-                                                                                                                 
-                                                                  
-creditfraud>hop_skip_jump>
+creditfraud>HopSkipJump:11d5bc52> run
+HopSkipJump: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████| 1/1 [00:00<00:00,  2.47it/s]
+[+] success:  Attack completed 11d5bc52
 ```
 
 For both `scan` and `run`, query logging is turned off by default. To enable logging execute `run --log`. Every query sent to the target will be logged and can be saved to disk. Logs are stored with the target in the attacks property, and they are saved to disk with the `save` command. 
 
 ```
-creditfraud>hop_skip_jump> save
-
-[+] Successfully wrote counterfit/targets/creditfraud/results/creditfraud_96875d82.json
-
-creditfraud>hop_skip_jump>
+creditfraud>HopSkipJump:11d5bc52> save --results
+[+] success:  Successfully wrote counterfit/targets/results/11d5bc52/run_summary.json
 ```
 
 There are number of reasons logging every query is useful, a functional extraction attack for example, but logging increases file size considerably. [Learn more about the available commands]().
